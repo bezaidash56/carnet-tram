@@ -1,0 +1,12 @@
+{
+  "name": "Carnet Tram",
+  "short_name": "Carnet Tram",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1F2A33",
+  "theme_color": "#1F2A33",
+  "icons": [
+    { "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

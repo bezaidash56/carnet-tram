@@ -1,0 +1,103 @@
+/* ===== COULEURS (modifiables ici, à un seul endroit) ===== */
+:root {
+  --acier: #1F2A33;        /* en-tête, textes forts */
+  --beton: #E9ECEE;        /* fond de l'appli */
+  --papier: #FFFFFF;       /* cartes */
+  --trait: #C9CFD4;        /* bordures */
+  --texte: #1F2A33;
+  --texte-doux: #5B6770;
+
+  /* Couleurs des postes */
+  --matin: #2F80C0;
+  --vp: #7B5EA7;
+  --jour: #2E8B6A;
+  --soir: #3F4A9E;
+  --campagne: #B8821A;
+  --ressources: #5B6770;
+
+  /* Couleurs des lignes de tram */
+  --ligne2: #E8731A;
+  --ligne4: #F2C200;
+  --multi: #111111;
+
+  --haut-entete: 52px;
+  --haut-menu: 64px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  background: var(--beton);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+/* ===== EN-TÊTE ===== */
+.entete {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  height: calc(var(--haut-entete) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--acier);
+  color: #fff;
+  display: flex; align-items: center;
+  border-bottom: 4px solid var(--page-couleur, var(--ligne2));
+}
+.entete__titre { margin: 0 16px; font-size: 20px; font-weight: 700; letter-spacing: .2px; }
+.entete__retour {
+  width: 52px; height: var(--haut-entete);
+  background: none; border: 0; color: #fff; font-size: 34px; line-height: 1;
+}
+
+/* ===== CONTENU ===== */
+#contenu {
+  padding: calc(var(--haut-entete) + env(safe-area-inset-top, 0px) + 16px) 14px
+           calc(var(--haut-menu) + env(safe-area-inset-bottom, 0px) + 20px);
+  max-width: 640px; margin: 0 auto;
+}
+
+/* ===== MENU DU BAS ===== */
+.menu {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  height: calc(var(--haut-menu) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--papier);
+  border-top: 1px solid var(--trait);
+  display: flex; overflow-x: auto; scrollbar-width: none;
+}
+.menu::-webkit-scrollbar { display: none; }
+.menu__item {
+  flex: 1 0 58px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; text-decoration: none; color: var(--texte-doux);
+  font-size: 11px; font-weight: 600;
+  border-top: 4px solid transparent;
+}
+.menu__item span:first-child { font-size: 22px; line-height: 1; }
+.menu__item--actif { color: var(--texte); border-top-color: var(--couleur); background: var(--beton); }
+
+/* ===== ACCUEIL ===== */
+.accueil__date { margin: 0; font-size: 26px; font-weight: 800; text-transform: capitalize; }
+.accueil__aide { margin: 4px 0 18px; color: var(--texte-doux); }
+.tuiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tuile {
+  display: flex; flex-direction: column; gap: 4px;
+  min-height: 112px; padding: 14px;
+  background: var(--papier); color: var(--texte); text-decoration: none;
+  border: 1px solid var(--trait); border-left: 8px solid var(--couleur);
+  border-radius: 6px;
+}
+.tuile:active { background: var(--beton); }
+.tuile__icone { font-size: 28px; line-height: 1; }
+.tuile__nom { font-size: 19px; font-weight: 800; }
+.tuile__desc { font-size: 13px; color: var(--texte-doux); }
+
+/* ===== PAGE VIDE (étape 1) ===== */
+.vide {
+  background: var(--papier); border: 2px dashed var(--trait); border-radius: 6px;
+  padding: 24px 18px; text-align: center; color: var(--texte-doux);
+}
+.vide strong { display: block; color: var(--texte); font-size: 19px; margin-bottom: 6px; }
