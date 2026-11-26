@@ -1,14 +1,14 @@
 /* Service worker : permet d'utiliser l'appli sans réseau.
    Stratégie : on essaie le réseau d'abord (pour toujours avoir ta dernière version),
    et si pas de réseau, on utilise la copie gardée en mémoire. */
-const CACHE = 'carnet-tram-v1';
+const CACHE = 'carnet-tram-v2';
 
 // Liste de tous les fichiers de l'appli. Quand tu AJOUTES un fichier, ajoute-le ici
 // (et change v1 en v2 ci-dessus pour forcer la mise à jour).
 const FICHIERS = [
   './', 'index.html', 'manifest.json', 'icone.svg',
-  'css/style.css',
-  'js/app.js',
+  'css/style.css', 'css/matin.css',
+  'js/app.js', 'js/donnees.js', 'js/outils.js',
   'js/pages/accueil.js', 'js/pages/matin.js', 'js/pages/vp.js',
   'js/pages/jour.js', 'js/pages/soir.js', 'js/pages/campagne.js', 'js/pages/ressources.js'
 ];

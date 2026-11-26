@@ -5,6 +5,8 @@
    - ne contient AUCUN contenu de page : tout est dans js/pages/
    ===================================================== */
 
+// Les pages s'enregistrent dans « Pages » (créé dans index.html, avant les fichiers de pages)
+
 // Ordre d'affichage dans le menu. Pour ajouter une page : ajoute son nom ici.
 const ORDRE = ['accueil', 'matin', 'vp', 'jour', 'soir', 'campagne', 'ressources'];
 
@@ -39,6 +41,8 @@ function afficherPage() {
   elRetour.hidden = (id === 'accueil');
   document.documentElement.style.setProperty('--page-couleur', page.couleur);
 
+  Feuille.fermer();
+  elContenu.onclick = null;
   elContenu.innerHTML = '';
   page.afficher(elContenu);
   window.scrollTo(0, 0);

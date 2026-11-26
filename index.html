@@ -8,6 +8,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/matin.css">
 </head>
 <body>
 
@@ -23,7 +24,12 @@
   <!-- Barre de navigation du bas (remplie automatiquement par app.js) -->
   <nav id="menu" class="menu" aria-label="Navigation principale"></nav>
 
-    <script>const Pages = {};</script>
+  <!-- 0) Liste des pages (doit être AVANT les fichiers de pages) -->
+  <script>const Pages = {};</script>
+
+  <!-- Outils et données partagés (avant les pages) -->
+  <script src="js/donnees.js"></script>
+  <script src="js/outils.js"></script>
 
   <!-- 1) Un fichier par page. Pour AJOUTER une page : ajoute une ligne ici. -->
   <script src="js/pages/accueil.js"></script>
