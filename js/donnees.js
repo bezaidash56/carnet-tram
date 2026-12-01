@@ -69,3 +69,12 @@ function infoEmplacement(cle) {
   }
   return { cle: cle, label: 'Hors dépôt', court: 'Hors dépôt' };
 }
+
+// Qui a signalé le problème (« Divers » remplace les anciens « DI » et « Autre »)
+const SOURCES = ['Jockey', 'PCC', 'Conducteur', 'Situ', 'Divers'];
+function normaliserSource(s) {
+  return SOURCES.indexOf(s) >= 0 ? s : 'Divers';
+}
+
+// Systèmes concernés (facultatif sur chaque problème, sert à repérer les pannes qui reviennent)
+const SYSTEMES = ['Portes', 'Freins', 'Traction', 'Pantographe', 'Climatisation', 'Éclairage', 'Carrosserie', 'Autre'];

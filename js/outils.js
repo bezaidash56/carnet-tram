@@ -29,6 +29,12 @@ function dateCourte(iso) {
   return new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
 
+// Couleur du texte posé sur les tuiles et les onglets colorés : toujours noir
+// (les couleurs des onglets sont assez claires pour que ce soit lisible)
+function contrasteTexte() {
+  return '#111111';
+}
+
 /* Mémoire du téléphone (localStorage) */
 const Stockage = {
   lire: function (cle, defaut) {
@@ -70,6 +76,7 @@ const Feuille = (function () {
 
   function ouvrir(texteTitre, html, apres) {
     if (!fond) creer();
+    if (typeof Photos !== 'undefined') Photos.liberer();
     titre.textContent = texteTitre;
     corps.innerHTML = html;
     corps.onclick = null;
@@ -82,6 +89,7 @@ const Feuille = (function () {
   }
 
   function fermer() {
+    if (typeof Photos !== 'undefined') Photos.liberer();
     if (!fond) return;
     fond.classList.remove('feuille--ouverte');
     document.body.classList.remove('feuille-ouverte');
@@ -89,3 +97,35 @@ const Feuille = (function () {
 
   return { ouvrir: ouvrir, fermer: fermer };
 })();
+
+
+/* Boîte « Équipe » : coche des noms déjà connus + ajout d'un nouveau nom.
+   apres(liste) reçoit la nouvelle liste de noms. */
+function ouvrirEquipe(titre, actuels, apres) {
+  const connus = Stockage.lire('equipe.noms', []);
+  actuels.forEach(function (n) { if (connus.indexOf(n) < 0) connus.push(n); });
+  connus.sort();
+  let html = '<p class="feuille__sous">Avec qui travailles-tu ?</p>';
+  html += connus.length ? connus.map(function (n) {
+    return '<label class="coche"><input type="checkbox" value="' + esc(n) + '"' + (actuels.indexOf(n) >= 0 ? ' checked' : '') + '> ' + esc(n) + '</label>';
+  }).join('') : '<p class="vide-court">Aucun nom enregistré pour l’instant.</p>';
+  html += '<div class="champ"><label for="f-nom">Ajouter un nom</label><input id="f-nom" type="text"></div>' +
+    '<div class="ligne-btn"><button class="btn" data-act="ok">Enregistrer</button>' +
+    '<button class="btn btn--sec" data-act="annuler">Annuler</button></div>';
+  Feuille.ouvrir(titre, html, function (pn) {
+    pn.onclick = function (ev) {
+      const b = ev.target.closest('[data-act]');
+      if (!b) return;
+      if (b.dataset.act === 'annuler') { Feuille.fermer(); return; }
+      const noms = [];
+      pn.querySelectorAll('input[type="checkbox"]:checked').forEach(function (c) { noms.push(c.value); });
+      const nouveau = pn.querySelector('#f-nom').value.trim();
+      if (nouveau && noms.indexOf(nouveau) < 0) noms.push(nouveau);
+      const tous = Stockage.lire('equipe.noms', []);
+      noms.forEach(function (n) { if (tous.indexOf(n) < 0) tous.push(n); });
+      Stockage.ecrire('equipe.noms', tous.sort());
+      Feuille.fermer();
+      apres(noms);
+    };
+  });
+}

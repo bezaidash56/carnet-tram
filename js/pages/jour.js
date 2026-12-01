@@ -1,13 +1,11 @@
-/* PAGE : Jour */
-Pages.jour = {
+/* PAGE : JOUR (dépannages et campagnes) — la logique est dans js/poste.js */
+Pages.jour = creerPagePoste({
+  id: 'jour',
+  nom: 'Jour',
   titre: 'Jour',
   menu: 'Jour',
   icone: '☀️',
-  couleur: '#2E8B6A',
+  couleur: '#5CC59A',
   description: 'Dépannages et campagnes',
-
-  afficher: function (el) {
-    el.innerHTML =
-      '<div class="vide"><strong>Jour</strong>À venir (étape 4) : interventions du poste de jour.</div>';
-  }
-};
+  reprise: ['Matin']              // défauts non résolus repris automatiquement
+});

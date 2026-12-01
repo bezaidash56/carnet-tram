@@ -1,13 +1,11 @@
-/* PAGE : Soir */
-Pages.soir = {
+/* PAGE : SOIR (dépannages et campagnes) — la logique est dans js/poste.js */
+Pages.soir = creerPagePoste({
+  id: 'soir',
+  nom: 'Soir',
   titre: 'Soir',
   menu: 'Soir',
   icone: '🌙',
-  couleur: '#3F4A9E',
+  couleur: '#F2C200',
   description: 'Dépannages et campagnes',
-
-  afficher: function (el) {
-    el.innerHTML =
-      '<div class="vide"><strong>Soir</strong>À venir (étape 4) : interventions du poste de soir.</div>';
-  }
-};
+  reprise: ['Matin', 'Jour']      // défauts non résolus repris automatiquement
+});
